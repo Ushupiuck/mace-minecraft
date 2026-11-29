@@ -1,0 +1,7 @@
+# Modern build outputs
+bin/
+obj/
+artifacts/
+.vs/
+*.user
+*.suo

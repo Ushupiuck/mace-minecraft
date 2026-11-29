@@ -230,31 +230,31 @@ namespace Mace
         }
         private void lnkGhostdancerMobsForMace_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            System.Diagnostics.Process.Start(URL_MOBS_FOR_MACE);
+            System.Diagnostics.Process.Start(new ProcessStartInfo(URL_MOBS_FOR_MACE) { UseShellExecute = true });
         }
         private void lnkRisugamiModLoader_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            System.Diagnostics.Process.Start(URL_MOD_LOADER);
+            System.Diagnostics.Process.Start(new ProcessStartInfo(URL_MOD_LOADER) { UseShellExecute = true });
         }
         private void lnkProjectSite_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            System.Diagnostics.Process.Start(URL_PROJECT_SITE);
+            System.Diagnostics.Process.Start(new ProcessStartInfo(URL_PROJECT_SITE) { UseShellExecute = true });
         }
         private void lnkForumTopic_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            System.Diagnostics.Process.Start(URL_FORUM_TOPIC);
+            System.Diagnostics.Process.Start(new ProcessStartInfo(URL_FORUM_TOPIC) { UseShellExecute = true });
         }
         private void lnkRobson_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            System.Diagnostics.Process.Start(URL_ROBSON);
+            System.Diagnostics.Process.Start(new ProcessStartInfo(URL_ROBSON) { UseShellExecute = true });
         }
         private void lnkCredits_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            System.Diagnostics.Process.Start(URL_CREDITS);
+            System.Diagnostics.Process.Start(new ProcessStartInfo(URL_CREDITS) { UseShellExecute = true });
         }
         private void lnkMedievalBuildingBundle_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            System.Diagnostics.Process.Start(URL_MEDIEVAL_BUILDING_BUNDLE);
+            System.Diagnostics.Process.Start(new ProcessStartInfo(URL_MEDIEVAL_BUILDING_BUNDLE) { UseShellExecute = true });
         }
         private void btnGenerateRandomWorldName_Click(object sender, EventArgs e)
         {
@@ -332,8 +332,7 @@ namespace Mace
             string[] strCityThemes = Directory.GetFiles(Path.Combine("Resources", "Themes"), "*.xml");
             foreach (string strCityTheme in strCityThemes)
             {
-                string strFriendly = strCityTheme.Replace(".xml", String.Empty).
-                                       Replace(Path.Combine("Resources", "Themes"), String.Empty).Substring(1);
+                string strFriendly = Path.GetFileNameWithoutExtension(strCityTheme);
                 clbCityThemesToUse.Items.Add(strFriendly, isChecked: true);
             }
         }

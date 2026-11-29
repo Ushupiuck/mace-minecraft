@@ -1,0 +1,54 @@
+name: Build and launch MACE
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore and build modern desktop app
+        run: dotnet build Mace.csproj -c Release -f net10.0-windows
+      - name: Publish self-contained Windows x64 distribution
+        run: dotnet publish Mace.csproj -c Release -f net10.0-windows -r win-x64 --self-contained true -o artifacts/windows
+      - name: Smoke test from a different working directory
+        shell: pwsh
+        run: |
+          $exe = Join-Path (Resolve-Path artifacts/windows) 'Mace.exe'
+          Push-Location $env:RUNNER_TEMP
+          try {
+            $process = Start-Process -FilePath $exe -ArgumentList '--smoke-test' -PassThru
+            if (-not $process.WaitForExit(60000)) { $process.Kill(); throw 'MACE startup timed out' }
+            if ($process.ExitCode -ne 0) { throw "MACE exited with $($process.ExitCode)" }
+          } finally { Pop-Location }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: MACE-windows-x64
+          path: artifacts/windows
+  linux-mono:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Install transitional WinForms runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mono-complete libgdiplus xvfb xauth
+      - name: Build .NET Framework 4.8 compatibility target
+        run: dotnet build Mace.csproj -c Release -f net48
+      - name: Smoke test under virtual X11 display
+        run: |
+          exe="$PWD/bin/Release/net48/Mace.exe"
+          cd "$RUNNER_TEMP"
+          timeout 60s xvfb-run -a mono "$exe" --smoke-test
+      - uses: actions/upload-artifact@v7
+        with:
+          name: MACE-linux-mono
+          path: bin/Release/net48

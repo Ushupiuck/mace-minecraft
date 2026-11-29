@@ -37,6 +37,8 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO;
+using Substrate;
 using System.Windows.Forms;
 
 namespace Mace
@@ -47,11 +49,31 @@ namespace Mace
         /// The main entry point for the application.
         /// </summary>
         [STAThread]
-        static void Main()
+        static int Main(string[] args)
         {
+            // Resource paths in the original generator are relative to its
+            // installation, not to the shell or desktop shortcut directory.
+            Directory.SetCurrentDirectory(AppDomain.CurrentDomain.BaseDirectory);
+            bool smokeTest = Array.IndexOf(args, "--smoke-test") >= 0;
+            if (smokeTest)
+            {
+                foreach (string path in new[] { "Resources/mace.png", "Resources/npc.jpg",
+                    "Resources/about.jpg", "Resources/Splash.txt", "Resources/Mace/level.dat",
+                    "Resources/Buildings/City.xml", "Resources/Themes/Medieval Buildings.xml" })
+                    if (!File.Exists(path)) throw new FileNotFoundException("Missing MACE resource", path);
+                var world = AnvilWorld.Open(Path.Combine("Resources", "Mace"));
+                if (world == null || world.GetChunkManager() == null || world.GetBlockManager() == null)
+                    throw new InvalidOperationException("Bundled Anvil template could not be opened.");
+            }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmMace());
+            using (var main = new frmMace())
+            {
+                if (smokeTest)
+                    main.Shown += (sender, e) => main.BeginInvoke(new Action(main.Close));
+                Application.Run(main);
+            }
+            return 0;
         }
     }
 }

@@ -253,24 +253,22 @@ namespace Mace
             // this code was contributed by Surrogard <surrogard@googlemail.com>
             // (apart from the mac code, which I did, so it's probably wrong)
             // thank you!
-            string MinecraftSavesDirectory = String.Empty;
-            switch (Environment.OSVersion.Platform)
-            {
-                case PlatformID.Win32Windows:
-                case PlatformID.Win32NT:
-                    MinecraftSavesDirectory = Environment.GetEnvironmentVariable("APPDATA") + @"\.minecraft\saves\" + subPath;
-                    break;
-                case PlatformID.Unix:
-                    MinecraftSavesDirectory = Environment.GetEnvironmentVariable("HOME") + "/.minecraft/saves/" + subPath;
-                    break;
-                case PlatformID.MacOSX:
-                    MinecraftSavesDirectory = "/User/Library/Application support/minecraft/saves/" + subPath;
-                    break;
-                default:
-                    MinecraftSavesDirectory = Environment.GetEnvironmentVariable("APPDATA") + @"\.minecraft\saves\" + subPath;
-                    break;
-            }
-            return MinecraftSavesDirectory;
+            string root;
+            string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            if (Environment.OSVersion.Platform == PlatformID.Win32NT ||
+                Environment.OSVersion.Platform == PlatformID.Win32Windows)
+                root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), ".minecraft");
+            else if (Environment.OSVersion.Platform == PlatformID.MacOSX ||
+                Directory.Exists(Path.Combine(home, "Library", "Application Support")))
+                root = Path.Combine(home, "Library", "Application Support", "minecraft");
+            else
+                root = Path.Combine(home, ".minecraft");
+
+            // Alternative launchers can select their own saves directory.
+            string overrideDirectory = Environment.GetEnvironmentVariable("MACE_SAVES_DIRECTORY");
+            string saves = String.IsNullOrWhiteSpace(overrideDirectory)
+                ? Path.Combine(root, "saves") : Path.GetFullPath(overrideDirectory);
+            return Path.Combine(saves, subPath);
         }       
         public static string GenerateWorldName()
         {
@@ -311,7 +309,7 @@ namespace Mace
             awCopy.Save();
             if (Environment.OSVersion.Platform == PlatformID.Win32NT)
             {
-                Process.Start("explorer.exe", @"/select," + "macecopy".ToMinecraftSaveDirectory() + "\\level.dat");
+                Process.Start(new ProcessStartInfo("macecopy".ToMinecraftSaveDirectory()) { UseShellExecute = true });
             }
         }    
     

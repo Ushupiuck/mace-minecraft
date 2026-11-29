@@ -259,7 +259,7 @@ namespace Mace
                 Environment.OSVersion.Platform == PlatformID.Win32Windows)
                 root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), ".minecraft");
             else if (Environment.OSVersion.Platform == PlatformID.MacOSX ||
-                Directory.Exists(Path.Combine(home, "Library", "Application Support")))
+                System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(System.Runtime.InteropServices.OSPlatform.OSX))
                 root = Path.Combine(home, "Library", "Application Support", "minecraft");
             else
                 root = Path.Combine(home, ".minecraft");

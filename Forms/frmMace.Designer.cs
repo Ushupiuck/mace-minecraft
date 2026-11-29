@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMace));
             this.tabOptions = new System.Windows.Forms.TabControl();
             this.tpCities = new System.Windows.Forms.TabPage();
             this.tlpGeneral = new System.Windows.Forms.TableLayoutPanel();
@@ -994,7 +993,7 @@
             this.Controls.Add(this.picMace);
             this.Controls.Add(this.lblSplash);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Icon = new System.Drawing.Icon(System.IO.Path.Combine(System.AppDomain.CurrentDomain.BaseDirectory, "Resources", "mace.ico"));
             this.MaximizeBox = false;
             this.Name = "frmMace";
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;

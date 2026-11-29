@@ -65,6 +65,7 @@ namespace Mace
                 if (world == null || world.GetChunkManager() == null || world.GetBlockManager() == null)
                     throw new InvalidOperationException("Bundled Anvil template could not be opened.");
             }
+            if (smokeTest) Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             using (var main = new frmMace())

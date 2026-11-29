@@ -46,17 +46,16 @@
     <Compile Include="Code/RandomHelper.cs" />
     <Compile Include="Properties/Resources.Designer.cs" />
     <Compile Include="Properties/Settings.Designer.cs" />
-    <EmbeddedResource Include="Forms/frmMace.resx" />
-    <EmbeddedResource Include="Forms/frmTheme.resx" />
     <EmbeddedResource Include="Properties/Resources.resx" />
     <Content Include="Resources/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="Readme.txt;LICENSE;License Substrate.txt;License DotNetZip.txt;License Mace.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <!-- .NET 10 cannot run WinForms on Unix; the net48 target is the transitional
-       Mono-compatible build and uses the original verified legacy save library. -->
+       Mono-compatible build and uses the original bundled legacy save library. -->
   <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
     <Reference Include="System.Configuration" />
+    <None Include="app.config" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-windows'">
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.0" />

@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmTheme));
             this.tlpTheme = new System.Windows.Forms.TableLayoutPanel();
             this.tcTheme = new System.Windows.Forms.TabControl();
             this.tabTheme = new System.Windows.Forms.TabPage();
@@ -1366,7 +1365,7 @@
             this.CancelButton = this.btnCancel;
             this.ClientSize = new System.Drawing.Size(754, 429);
             this.Controls.Add(this.tlpTheme);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Icon = new System.Drawing.Icon(System.IO.Path.Combine(System.AppDomain.CurrentDomain.BaseDirectory, "Resources", "mace.ico"));
             this.MinimizeBox = false;
             this.MinimumSize = new System.Drawing.Size(550, 400);
             this.Name = "frmTheme";

@@ -57,9 +57,6 @@
     <Reference Include="System.Configuration" />
     <None Include="app.config" />
   </ItemGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-windows'">
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.0" />
-  </ItemGroup>
   <ItemGroup Condition="'$(UseLegacySubstrate)' == 'true'">
     <Reference Include="Substrate">
       <HintPath>Substrate.dll</HintPath>
@@ -67,6 +64,9 @@
     </Reference>
   </ItemGroup>
   <ItemGroup Condition="'$(UseLegacySubstrate)' != 'true' and '$(TargetFramework)' == 'net10.0-windows'">
-    <PackageReference Include="minecraft-dotnet.Substrate" Version="2.0.61-alpha" />
+    <ProjectReference Include="dependencies/neoSubstrate/Substrate/Substrate.csproj" />
+    <Content Include="dependencies/neoSubstrate/LICENSE" Link="Licenses/neoSubstrate.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="dependencies/neoSubstrate/NOTICE.md" Link="Licenses/neoSubstrate-NOTICE.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="dependencies/neoSubstrate/LICENSES/*" Link="Licenses/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

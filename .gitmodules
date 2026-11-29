@@ -1,0 +1,3 @@
+[submodule "dependencies/neoSubstrate"]
+	path = dependencies/neoSubstrate
+	url = https://github.com/NBTLoupe/neoSubstrate.git

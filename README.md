@@ -7,16 +7,23 @@ states or guarantee preservation of modded data when editing a save.
 
 ## Build and run on Windows
 
-Install the .NET 10 SDK and run:
+Install the .NET 10 SDK and initialize the pinned library checkout before building:
+
+```sh
+git submodule update --init --recursive
+```
 
 ```sh
 dotnet build Mace.csproj -c Release -f net10.0-windows
 dotnet run --project Mace.csproj -c Release -f net10.0-windows
 ```
 
-The modern target uses the pinned `minecraft-dotnet.Substrate` 2.0.61-alpha
-NuGet package. It is a prerelease update to the original Minecraft world
-library; test generated worlds before trusting it with anything valuable.
+The modern target uses [neoSubstrate](https://github.com/NBTLoupe/neoSubstrate),
+a .NET 10 modernization of the original Substrate API, pinned at commit
+`b5f21db48749515ce004e84482c9f679eef9aa5b` as a Git submodule. Its upstream is archived, so this
+is a reproducible compatibility baseline, not a promise of future maintenance.
+The Substrate 2.x NuGet prerelease was rejected because it removes the legacy
+Anvil APIs used by MACE. Test generated worlds before trusting any valuable save.
 For comparison, the original bundled DLL can be selected explicitly with
 `-p:UseLegacySubstrate=true` when building the modern target. Use a clean
 restore/build when switching dependency variants.
@@ -29,6 +36,7 @@ Linux build uses the original forms and Substrate DLL on .NET Framework
 
 ```sh
 sudo apt install mono-complete libgdiplus
+git submodule update --init --recursive
 dotnet build Mace.csproj -c Release -f net48
 mono bin/Release/net48/Mace.exe
 ```

@@ -8,9 +8,15 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          submodules: recursive
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'
+      - name: Show pinned SDK and dependency versions
+        run: |
+          dotnet --version
+          git submodule status
       - name: Restore and build modern desktop app
         run: dotnet build Mace.csproj -c Release -f net10.0-windows
       - name: Publish self-contained Windows x64 distribution
@@ -34,6 +40,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          submodules: recursive
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'
